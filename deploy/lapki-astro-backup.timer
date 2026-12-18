@@ -1,0 +1,10 @@
+[Unit]
+Description=Ежедневный бэкап lapki-astro
+
+[Timer]
+OnCalendar=*-*-* 04:00:00
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
