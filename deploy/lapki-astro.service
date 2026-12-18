@@ -1,0 +1,22 @@
+[Unit]
+Description=Lapki Astro — Хвостатый лунный гороскоп
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lapki
+Group=lapki
+WorkingDirectory=/opt/lapki-astro
+EnvironmentFile=/etc/lapki-astro.env
+ExecStart=/opt/lapki-astro/venv/bin/uvicorn api.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/lapki-astro/data
+
+[Install]
+WantedBy=multi-user.target
