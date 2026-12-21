@@ -6,6 +6,68 @@ const form = document.getElementById('pet-form');
 
     const PLANET_RU = {sun:'Солнце',moon:'Луна',mercury:'Меркурий',venus:'Венера',mars:'Марс'};
 
+    /* Дата рождения: день / месяц / год → скрытое поле birth_date (YYYY-MM-DD) */
+    const DATE_MONTHS = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const birthDateEl = document.getElementById('birth_date');
+    const birthDayEl = document.getElementById('birth_day');
+    const birthMonthEl = document.getElementById('birth_month');
+    const birthYearEl = document.getElementById('birth_year');
+
+    if (birthDateEl && birthDayEl && birthMonthEl && birthYearEl) {
+      const today = new Date();
+      const maxYear = today.getFullYear();
+      const minYear = 1990;
+
+      DATE_MONTHS.forEach((name, i) => {
+        const o = document.createElement('option');
+        o.value = String(i + 1).padStart(2, '0');
+        o.textContent = name;
+        birthMonthEl.appendChild(o);
+      });
+      for (let y = maxYear; y >= minYear; y--) {
+        const o = document.createElement('option');
+        o.value = String(y);
+        o.textContent = String(y);
+        birthYearEl.appendChild(o);
+      }
+
+      function syncBirthDate() {
+        let value = '';
+        const y = birthYearEl.value, m = birthMonthEl.value, d = birthDayEl.value;
+        if (y && m && d) {
+          const dt = new Date(Number(y), Number(m) - 1, Number(d));
+          const valid = dt.getFullYear() === Number(y) && dt.getMonth() === Number(m) - 1 && dt.getDate() === Number(d) && dt <= today;
+          if (valid) value = `${y}-${m}-${d}`;
+        }
+        birthDateEl.value = value;
+      }
+
+      function refreshDays() {
+        const y = birthYearEl.value ? Number(birthYearEl.value) : null;
+        const m = birthMonthEl.value ? Number(birthMonthEl.value) : null;
+        let maxDay = m ? new Date(y || 2000, m, 0).getDate() : 31;
+        if (y === maxYear && m) {
+          if (m > today.getMonth() + 1) maxDay = 0;
+          else if (m === today.getMonth() + 1) maxDay = Math.min(maxDay, today.getDate());
+        }
+        const prev = birthDayEl.value;
+        while (birthDayEl.options.length > 1) birthDayEl.remove(1);
+        for (let d = 1; d <= maxDay; d++) {
+          const o = document.createElement('option');
+          o.value = String(d).padStart(2, '0');
+          o.textContent = String(d);
+          birthDayEl.appendChild(o);
+        }
+        birthDayEl.value = (prev && Number(prev) <= maxDay) ? prev : '';
+        syncBirthDate();
+      }
+
+      birthMonthEl.addEventListener('change', refreshDays);
+      birthYearEl.addEventListener('change', refreshDays);
+      birthDayEl.addEventListener('change', syncBirthDate);
+      refreshDays();
+    }
+
     function showError(msg) {
       errorBox.textContent = msg; errorBox.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });

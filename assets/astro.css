@@ -61,8 +61,10 @@ button{cursor:pointer}
 .form-note{font-size:12px;color:var(--muted);margin:14px 0 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:7px}
+label,.field-label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin-bottom:7px}
 .hint{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+.date-selects{display:grid;grid-template-columns:1fr 1.45fr 1.15fr;gap:10px}
+.date-selects select{min-width:0;padding-left:10px;padding-right:8px}
 input,select{width:100%;min-height:50px;padding:12px 14px;border:1px solid #cdd4c9;border-radius:12px;background:#fff;color:var(--ink);font-size:16px;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(23,84,58,.14)}
 button[type=submit]{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:var(--forest);font-weight:800;font-size:16px;box-shadow:0 8px 0 rgba(16,59,44,.12);transition:transform .15s,background .15s}

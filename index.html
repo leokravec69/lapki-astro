@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#103b2c">
   <link rel="preload" href="assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/astro.css?v=20261218b">
+  <link rel="stylesheet" href="assets/astro.css?v=20261221a">
   <link rel="stylesheet" href="/assets/consent.css?v=20261221">
   <script src="/assets/analytics.js?v=20261221" defer></script>
   <script src="/assets/consent.js?v=20261221" defer></script>
@@ -112,8 +112,19 @@
           </div>
         </div>
         <div class="field">
-          <label for="birth_date">Дата рождения <span class="hint">Расчёт на 12:00 мск, место — Москва</span></label>
-          <input id="birth_date" name="birth_date" type="date" required min="1900-01-01" max="2100-12-31">
+          <span class="field-label" id="birth_date_label">Дата рождения <span class="hint">Расчёт на 12:00 мск, место — Москва</span></span>
+          <input id="birth_date" name="birth_date" type="hidden" value="">
+          <div class="date-selects" role="group" aria-labelledby="birth_date_label">
+            <select id="birth_day" name="birth_day" aria-label="День рождения" autocomplete="bday-day">
+              <option value="">День</option>
+            </select>
+            <select id="birth_month" name="birth_month" aria-label="Месяц рождения" autocomplete="bday-month">
+              <option value="">Месяц</option>
+            </select>
+            <select id="birth_year" name="birth_year" aria-label="Год рождения" autocomplete="bday-year">
+              <option value="">Год</option>
+            </select>
+          </div>
         </div>
         <button type="submit" id="submit-btn">Рассчитать бесплатно <span aria-hidden="true">☽</span></button>
         <p class="form-note">Сейчас сервис работает в тестовом режиме. Платные персональные отчёты появятся позже. Обезличенный текст расчёта (без клички и даты рождения) сохраняется для улучшения сервиса. Развлекательный сервис, не ветеринарная рекомендация.</p>
@@ -150,7 +161,7 @@
     </div>
   </footer>
 
-  <script src="assets/astro.js?v=20261218b" defer></script>
+  <script src="assets/astro.js?v=20261221a" defer></script>
 <!-- lapki-feedback:start -->
 <div class="lp-fb-spacer" aria-hidden="true"></div>
 <details class="lp-fb" id="lapki-feedback">
