@@ -101,6 +101,9 @@ def render_luna_page(day: dict, calendar: list[dict], weekly: dict | None = None
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/astro.css">
   <link rel="stylesheet" href="/assets/luna.css">
+  <link rel="stylesheet" href="/assets/consent.css?v=20261221">
+  <script src="/assets/analytics.js?v=20261221" defer></script>
+  <script src="/assets/consent.js?v=20261221" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -206,6 +209,7 @@ def render_luna_page(day: dict, calendar: list[dict], weekly: dict | None = None
         <a href="https://lapkidoc.ru/">ЛапкиДок</a><a href="https://lapkidoc.ru/app/">Дневник</a>
         <a href="https://lapkidog.ru/">LapkiDog</a><a href="https://lapkicat.ru/">LapkiCat</a>
         <a href="/">Гороскоп</a>
+        <a href="https://lapkidoc.ru/privacy.html">Политика данных</a>
       </nav>
     </div>
   </footer>
